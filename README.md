@@ -187,6 +187,8 @@ public final class ExampleConfig {
 Load it during initialization:
 
 ~~~java
+import dev.jabapi.config.JabConfig;
+
 JabConfig<ExampleConfig> config = mod.configs().load(
     "general",
     ExampleConfig.class,
