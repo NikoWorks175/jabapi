@@ -70,7 +70,7 @@ The item factory receives an Item.Properties instance with the registry ID alrea
 ~~~java
 import net.minecraft.world.item.Item;
 
-public static final Item RUBY = mod.registries().item(
+mod.registries().item(
     "ruby",
     properties -> new Item(properties.stacksTo(16))
 );
@@ -79,7 +79,7 @@ public static final Item RUBY = mod.registries().item(
 Custom item classes can use the same method:
 
 ~~~java
-public static final Item RUBY_TOOL = mod.registries().item(
+mod.registries().item(
     "ruby_tool",
     RubyToolItem::new
 );
@@ -92,7 +92,7 @@ Use block when the block should not have a corresponding inventory item:
 ~~~java
 import net.minecraft.world.level.block.Block;
 
-public static final Block RUBY_ORE = mod.registries().block(
+mod.registries().block(
     "ruby_ore",
     properties -> new Block(properties.strength(3.0F, 6.0F))
 );
@@ -136,6 +136,8 @@ var rubyBlock = mod.registries().blockWithItem(
 Register callbacks from the mod's initialize method.
 
 ~~~java
+import net.minecraft.network.chat.Component;
+
 mod.events().onPlayerJoin((player, server) -> {
     player.sendSystemMessage(
         Component.literal("Welcome to the server!")
