@@ -1,5 +1,6 @@
 package dev.jabapi;
 
+import dev.jabapi.config.JabConfigs;
 import dev.jabapi.event.JabEvents;
 import dev.jabapi.registry.JabRegistries;
 
@@ -17,6 +18,7 @@ public final class JabContext {
 
     private final JabEvents events;
     private final JabRegistries registries;
+    private final JabConfigs configs;
 
     JabContext(String modId) {
         this.modId = Objects.requireNonNull(modId);
@@ -24,6 +26,7 @@ public final class JabContext {
 
         this.events = new JabEvents();
         this.registries = new JabRegistries(this);
+        this.configs = new JabConfigs(modId);
     }
 
     public String modId() {
@@ -50,5 +53,9 @@ public final class JabContext {
 
     public JabRegistries registries() {
         return registries;
+    }
+
+    public JabConfigs configs() {
+        return configs;
     }
 }

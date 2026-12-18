@@ -71,7 +71,7 @@ publishing {
             pom {
                 name = 'Just Another Boring API'
                 description = 'A simple and developer-friendly API for Minecraft Fabric mods.'
-                url = 'https://github.com/NikoWorks175'
+                url = 'https://github.com/NikoWorks175/jabapi'
 
                 licenses {
                     license {
@@ -90,9 +90,9 @@ publishing {
                 }
 
                 scm {
-                    connection = 'scm:git:private'
-                    developerConnection = 'scm:git:private'
-                    url = 'Private source repository (not publicly accessible)'
+                    connection = 'scm:git:https://github.com/NikoWorks175/jabapi.git'
+                    developerConnection = 'scm:git:ssh://git@github.com/NikoWorks175/jabapi.git'
+                    url = 'https://github.com/NikoWorks175/jabapi'
                 }
             }
         }
