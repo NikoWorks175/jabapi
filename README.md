@@ -173,6 +173,42 @@ mod.events().onServerStopped(server -> {
 });
 ~~~
 
+## Configuration
+
+Create a typed JSON configuration for the current mod:
+
+~~~java
+public final class ExampleConfig {
+    public boolean showJoinMessage = true;
+    public int startingCoins = 0;
+}
+~~~
+
+Load it during initialization:
+
+~~~java
+JabConfig<ExampleConfig> config = mod.configs().load(
+    "general",
+    ExampleConfig.class,
+    ExampleConfig::new
+);
+~~~
+
+The file is stored at `config/<modid>/general.json`. The file is created from the default values when it does not exist.
+
+Read and update values through the configuration object, then save explicitly:
+
+~~~java
+if (config.get().showJoinMessage) {
+    // Send the welcome message.
+}
+
+config.get().startingCoins = 100;
+config.save();
+~~~
+
+Use `reload()` to read the file again after an external change. Invalid JSON raises `JabConfigException`; jabapi does not silently replace a broken file with defaults.
+
 ## Development
 
 Build the library:
