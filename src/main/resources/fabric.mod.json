@@ -1,0 +1,18 @@
+{
+    "schemaVersion": 1,
+    "id": "jabapi",
+    "version": "${version}",
+    "name": "Just Another Boring API",
+    "description": "A simple API for Minecraft mod development.",
+    "authors": [
+        "jabapi contributors"
+    ],
+    "license": "Apache-2.0",
+    "environment": "*",
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "~26.4.1",
+        "java": ">=25",
+        "fabric-api": "*"
+    }
+}

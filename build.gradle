@@ -1,0 +1,116 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'maven-publish'
+    id 'signing'
+}
+
+group = project.maven_group
+version = project.mod_version
+
+base {
+    archivesName = 'jabapi'
+}
+
+loom {
+    mods {
+        "jabapi" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+def modVersion = project.version.toString()
+
+processResources {
+    inputs.property "version", modVersion
+
+    filesMatching("fabric.mod.json") {
+        expand(version: modVersion)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc).configureEach {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+
+    withSourcesJar()
+    withJavadocJar()
+}
+
+jar {
+    from("LICENSE") {
+        rename { "LICENSE_jabapi" }
+    }
+}
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            artifactId = 'jabapi'
+
+            from components.java
+
+            pom {
+                name = 'Just Another Boring API'
+                description = 'A simple and developer-friendly API for Minecraft Fabric mods.'
+                url = 'https://github.com/NikoWorks175'
+
+                licenses {
+                    license {
+                        name = 'Apache License, Version 2.0'
+                        url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                        distribution = 'repo'
+                    }
+                }
+
+                developers {
+                    developer {
+                        id = 'nikoworks175'
+                        name = 'NikoWorks175'
+                        url = 'https://github.com/NikoWorks175'
+                    }
+                }
+
+                scm {
+                    connection = 'scm:git:private'
+                    developerConnection = 'scm:git:private'
+                    url = 'Private source repository (not publicly accessible)'
+                }
+            }
+        }
+    }
+
+    repositories {
+        maven {
+            name = 'projectLocal'
+            url = layout.buildDirectory.dir('repo')
+        }
+    }
+}
+
+signing {
+    useGpgCmd()
+    sign publishing.publications.mavenJava
+}
+
+nmcpAggregation {
+    publishAllChecksums.set(true)
+}
